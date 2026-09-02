@@ -5,13 +5,19 @@ const { useState, useEffect } = React;
 const navigationItems = [
     { path: "/about", label: "About", icon: "user" },
     { path: "/education", label: "Education", icon: "graduation-cap" },
-    { path: "/research", label: "Research", icon: "search" },
+    {
+        path: "/research-experience",
+        label: "Research Experience",
+        icon: "flask-conical",
+    },
+    { path: "/research", label: "Projects", icon: "search" },
     { path: "/publications", label: "Publications", icon: "book-open" },
     {
         path: "/professional-experience",
         label: "Professional Experience",
         icon: "briefcase",
     },
+    { path: "/skills", label: "Skills", icon: "code" },
     { path: "/curriculum-vitae", label: "Curriculum Vitae", icon: "file-text" },
     { path: "/contact", label: "Contact", icon: "mail" },
 ];
@@ -181,7 +187,7 @@ function AboutSection() {
             React.createElement(
                 "p",
                 { className: "about-paragraph" },
-                "I am currently pursuing a Master of Science in Computer Science (Machine Learning specialization) at Georgia Tech (OMSCS). Over time, my interests have increasingly converged on the intersection of machine learning and cognitive science — particularly how data-driven systems can help model human cognition, emotion, and behavior. I believe this intersection represents one of the most promising long-term directions for ML: from large language models supporting human-centered interaction and decision-making, to simple surveys and signals embedded in everyday systems. As intelligent systems become increasingly woven into daily life, understanding and modeling cognition and emotion may become as fundamental as perception or language — and may eventually bring us closer to understanding emotion itself.",
+                "I am currently pursuing a Master of Science in Computer Science (Machine Learning specialization) at Georgia Tech (OMSCS), while working as a research intern at the Vector Institute with Prof. Frank Rudzicz on speech enhancement for depression prediction, and as a research assistant at Georgia Tech with Prof. Tansu Celikel on machine learning for psychological measurement. Over time, my interests have increasingly converged on the intersection of machine learning and cognitive science — particularly how data-driven systems can help model human cognition, emotion, and behavior. I believe this intersection represents one of the most promising long-term directions for ML: from large language models supporting human-centered interaction and decision-making, to simple surveys and signals embedded in everyday systems. As intelligent systems become increasingly woven into daily life, understanding and modeling cognition and emotion may become as fundamental as perception or language — and may eventually bring us closer to understanding emotion itself.",
             ),
         ),
 
@@ -210,12 +216,14 @@ function EducationSection() {
             specialization: "Machine Learning Specialization",
             institution: "Georgia Institute of Technology",
             dates: "Aug 2025 – Present",
+            gpa: "GPA: 3.67 / 4.00",
         },
         {
             degree: "Honours B.Sc. in Computer Science",
             specialization: "Computer Science Specialist, Mathematics Major",
             institution: "University of Toronto",
             dates: "Sep 2020 – Jun 2024",
+            gpa: "GPA: 3.09 / 4.00",
         },
     ];
 
@@ -264,6 +272,129 @@ function EducationSection() {
                                 { className: "edu-specialization" },
                                 edu.specialization,
                             ),
+                        edu.gpa &&
+                            React.createElement(
+                                "div",
+                                { className: "edu-gpa" },
+                                edu.gpa,
+                            ),
+                    ),
+                ),
+            ),
+        ),
+    );
+}
+
+// Research Experience Section Component
+function ResearchExperienceSection() {
+    const positions = [
+        {
+            title: "Research Intern",
+            company: "Vector Institute",
+            supervisor: "Supervisor: Prof. Frank Rudzicz",
+            focus: "Speech Enhancement & Mental Health Prediction",
+            location: "Toronto, ON, Canada",
+            period: "Jun 2026 – Present",
+            details: [
+                "Surveyed recent speech-enhancement literature and selected representative enhancement approaches to investigate whether preprocessing clinical interview audio improves downstream PHQ-based depression prediction on DAIC-WOZ.",
+                "Independently built a modular, configuration-driven end-to-end pipeline spanning audio preprocessing, enhancement, Whisper ASR, transcript post-processing, embedding, PHQ classification, evaluation, and participant-level error analysis, enabling automated multi-configuration experiments and reproducible component-wise comparisons.",
+                "Independently diagnosed the source of apparent downstream gains through transcript- and prediction-level analysis, finding that improvements were partially inflated by ASR repetition artifacts; developed and validated a repetition-trimming method to isolate genuine enhancement effects from hallucination-driven gains.",
+                "Designed a 2×2×2 factorial ablation study across model configuration, audio enhancement, and hallucination removal; enhancement reduced cleaned transcript volume by 19.0% yet improved test AUC from 0.817 to 0.858, showing that downstream gains persisted after hallucination-related signal was removed.",
+                "Identified competing effects behind the final performance: enhancement suppressed substantial transcript content, recovered previously missed speech in some regions, and increased repetition artifacts in others, revealing a trade-off between transcription completeness and task-relevant information preservation.",
+            ],
+        },
+        {
+            title: "Research Assistant",
+            company: "Georgia Institute of Technology",
+            supervisor: "Supervisor: Prof. Tansu Celikel",
+            focus: "Machine Learning & Psychological Measurement",
+            location: "Atlanta, GA, USA",
+            period: "Jan 2026 – Present",
+            details: [
+                "Independently built an end-to-end survey harmonization pipeline from raw psychological questionnaire cleaning and normalization through multi-model semantic embedding, dimension mapping, and LLM-based question generation, enabling heterogeneous surveys to be studied within a shared semantic representation space.",
+                "Designed an evaluation framework for a setting with no explicit ground truth: compared semantic assignments across multiple embedding models using cosine similarity, and quantified agreement and ambiguity through Jensen–Shannon divergence (JSD) and entropy against distributions of human judgments rather than conventional classification accuracy.",
+                "Developed and iteratively debugged an LLM-based generation pipeline with multiple filtering stages to route ambiguous or problematic survey items for regeneration, constraining generated questions to preserve the intended psychological dimension while avoiding lexical and sentence-level duplication.",
+                "Designed and deployed the complete generation and human-evaluation workflow as a web-based system, integrating automated item generation, filtering, response collection, and experiment logging to support scalable data collection and human–model comparison.",
+            ],
+        },
+    ];
+
+    return React.createElement(
+        "section",
+        {
+            id: "research-experience",
+            className: "content-section",
+        },
+        React.createElement(
+            "h2",
+            { className: "section-title" },
+            "Research Experience",
+        ),
+        React.createElement(
+            "div",
+            { className: "experience-list" },
+            positions.map((pos, index) =>
+                React.createElement(
+                    "div",
+                    {
+                        key: index,
+                        className: "experience-entry",
+                    },
+                    React.createElement(
+                        "div",
+                        { className: "exp-header" },
+                        React.createElement(
+                            "div",
+                            { className: "exp-title-section" },
+                            React.createElement(
+                                "h3",
+                                { className: "exp-title" },
+                                pos.company,
+                            ),
+                            React.createElement(
+                                "span",
+                                { className: "exp-company" },
+                                pos.title,
+                            ),
+                        ),
+                        React.createElement(
+                            "span",
+                            { className: "exp-period" },
+                            pos.period,
+                        ),
+                    ),
+                    React.createElement(
+                        "div",
+                        { className: "exp-location" },
+                        `${pos.supervisor} · ${pos.location}`,
+                    ),
+                    React.createElement(
+                        "div",
+                        { className: "exp-focus" },
+                        pos.focus,
+                    ),
+                    React.createElement(
+                        "div",
+                        { className: "exp-details" },
+                        pos.details.map((detail, detailIndex) =>
+                            React.createElement(
+                                "div",
+                                {
+                                    key: detailIndex,
+                                    className: "exp-detail-item",
+                                },
+                                React.createElement(
+                                    "span",
+                                    { className: "exp-bullet" },
+                                    "•",
+                                ),
+                                React.createElement(
+                                    "span",
+                                    { className: "exp-detail-text" },
+                                    detail,
+                                ),
+                            ),
+                        ),
                     ),
                 ),
             ),
@@ -275,9 +406,9 @@ function EducationSection() {
 function ResearchSection() {
     const researchThemes = [
         {
-            title: "DeepPHQ",
+            title: "DeepPHQ — Hierarchical Text Modeling for PHQ-8",
             description:
-                "Evaluating textual granularity for PHQ-8 depression severity prediction. The project studies how input representation and model architecture affect robustness when modeling depression severity from clinical interview transcripts.",
+                "Proposed a hierarchical word-, sentence-, and dialogue-level framework to study how textual scope influences PHQ-8 depression prediction. Built the full pipeline over raw DAIC-WOZ clinical interview transcripts and ran controlled, architecture-agnostic comparisons across LSTM, RNN, CNN text models, and a custom Transformer encoder, showing that dialogue-level representations capture long-range emotional patterns while also amplifying dataset-specific biases.",
             icon: "brain",
             url: "https://github.com/RemMyFav/DeepPHQ",
             isProject: true,
@@ -305,7 +436,7 @@ function ResearchSection() {
         {
             title: "Handy-the-Mystic-Hand",
             description:
-                "Gesture-based interface system controlling computer without mouse/keyboard using hand signs. Implemented ResNet50 embeddings, MediaPipe landmarks, and Random Forest classifier achieving 83% accuracy with customizable OS-level command mapping.",
+                "End-to-end computer vision gesture-recognition system combining MediaPipe hand landmark detection, ResNet50 visual embeddings, Random Forest classification, and OpenCV real-time inference. Built a semi-automated dataset pipeline with cosine-similarity deduplication and gesture clustering, reached 82% validation accuracy, and mapped predictions to OS-level actions such as clicking, dragging, application switching, and volume control.",
             icon: "hand",
             url: "https://github.com/RemMyFav/Handy-the-Mystic-Hand",
             isProject: true,
@@ -328,7 +459,7 @@ function ResearchSection() {
             id: "research",
             className: "content-section",
         },
-        React.createElement("h2", { className: "section-title" }, "Research"),
+        React.createElement("h2", { className: "section-title" }, "Projects"),
         React.createElement(
             "p",
             { className: "section-subtitle" },
@@ -525,6 +656,76 @@ function ProfessionalExperienceSection() {
                                 ),
                             ),
                         ),
+                    ),
+                ),
+            ),
+        ),
+    );
+}
+
+// Skills Section Component
+function SkillsSection() {
+    const skillGroups = [
+        {
+            category: "Programming Languages",
+            items: "Python, Java, TypeScript, C, JavaScript",
+        },
+        {
+            category: "Machine Learning",
+            items: "Logistic/Linear Regression, k-NN, Decision Trees, Random Forest, AdaBoost, Support Vector Machines (SVM), Neural Networks, K-Means, Gaussian Mixture Models (GMM)",
+        },
+        {
+            category: "NLP, LLMs & Speech",
+            items: "Large Language Models (LLMs), Transformers, Sentence Embeddings, Whisper/WhisperX, Automatic Speech Recognition (ASR), Speaker Diarization",
+        },
+        {
+            category: "Deep Learning & Computer Vision",
+            items: "PyTorch, TensorFlow, CNN, RNN, LSTM, ResNet, Transfer Learning, OpenCV, MediaPipe",
+        },
+        {
+            category: "Data & ML Tools",
+            items: "Scikit-learn, NumPy, Pandas, Matplotlib, Neo4j, SQL, MongoDB",
+        },
+        {
+            category: "HPC & Infrastructure",
+            items: "Slurm, GPU/HPC Clusters, Linux, Bash/Shell Scripting, Docker, Git",
+        },
+        {
+            category: "Cloud Platforms",
+            items: "GCP, AWS, Alibaba Cloud",
+        },
+        {
+            category: "Other Tools",
+            items: "LaTeX, Jupyter",
+        },
+    ];
+
+    return React.createElement(
+        "section",
+        {
+            id: "skills",
+            className: "content-section",
+        },
+        React.createElement("h2", { className: "section-title" }, "Skills"),
+        React.createElement(
+            "div",
+            { className: "skills-list" },
+            skillGroups.map((group, index) =>
+                React.createElement(
+                    "div",
+                    {
+                        key: index,
+                        className: "skill-group",
+                    },
+                    React.createElement(
+                        "div",
+                        { className: "skill-category" },
+                        group.category,
+                    ),
+                    React.createElement(
+                        "div",
+                        { className: "skill-items" },
+                        group.items,
                     ),
                 ),
             ),
@@ -745,9 +946,11 @@ function App() {
             { className: "main-page" },
             React.createElement(AboutSection),
             React.createElement(EducationSection),
+            React.createElement(ResearchExperienceSection),
             React.createElement(ResearchSection),
             React.createElement(PublicationsSection),
             React.createElement(ProfessionalExperienceSection),
+            React.createElement(SkillsSection),
             React.createElement(CurriculumVitaeSection),
             React.createElement(ContactSection),
         ),
