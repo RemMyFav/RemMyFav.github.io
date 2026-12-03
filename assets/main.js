@@ -285,46 +285,42 @@ function EducationSection() {
     );
 }
 
-// Research Experience Section Component
 function ResearchExperienceSection() {
     const positions = [
-        {
-            title: "Research Intern",
-            company: "Vector Institute",
-            supervisor: "Supervisor: Prof. Frank Rudzicz",
-            focus: "Speech Enhancement & Mental Health Prediction",
-            location: "Toronto, ON, Canada",
-            period: "Jun 2026 – Present",
-            details: [
-                "Surveyed recent speech-enhancement literature and selected representative enhancement approaches to investigate whether preprocessing clinical interview audio improves downstream PHQ-based depression prediction on DAIC-WOZ.",
-                "Independently built a modular, configuration-driven end-to-end pipeline spanning audio preprocessing, enhancement, Whisper ASR, transcript post-processing, embedding, PHQ classification, evaluation, and participant-level error analysis, enabling automated multi-configuration experiments and reproducible component-wise comparisons.",
-                "Independently diagnosed the source of apparent downstream gains through transcript- and prediction-level analysis, finding that improvements were partially inflated by ASR repetition artifacts; developed and validated a repetition-trimming method to isolate genuine enhancement effects from hallucination-driven gains.",
-                "Designed a 2×2×2 factorial ablation study across model configuration, audio enhancement, and hallucination removal; enhancement reduced cleaned transcript volume by 19.0% yet improved test AUC from 0.817 to 0.858, showing that downstream gains persisted after hallucination-related signal was removed.",
-                "Identified competing effects behind the final performance: enhancement suppressed substantial transcript content, recovered previously missed speech in some regions, and increased repetition artifacts in others, revealing a trade-off between transcription completeness and task-relevant information preservation.",
-            ],
-        },
         {
             title: "Research Assistant",
             company: "Georgia Institute of Technology",
             supervisor: "Supervisor: Prof. Tansu Celikel",
-            focus: "Machine Learning & Psychological Measurement",
+            focus: "Reinforcement Learning & Adaptive Psychological Measurement",
             location: "Atlanta, GA, USA",
             period: "Jan 2026 – Present",
             details: [
-                "Independently built an end-to-end survey harmonization pipeline from raw psychological questionnaire cleaning and normalization through multi-model semantic embedding, dimension mapping, and LLM-based question generation, enabling heterogeneous surveys to be studied within a shared semantic representation space.",
-                "Designed an evaluation framework for a setting with no explicit ground truth: compared semantic assignments across multiple embedding models using cosine similarity, and quantified agreement and ambiguity through Jensen–Shannon divergence (JSD) and entropy against distributions of human judgments rather than conventional classification accuracy.",
-                "Developed and iteratively debugged an LLM-based generation pipeline with multiple filtering stages to route ambiguous or problematic survey items for regeneration, constraining generated questions to preserve the intended psychological dimension while avoiding lexical and sentence-level duplication.",
-                "Designed and deployed the complete generation and human-evaluation workflow as a web-based system, integrating automated item generation, filtering, response collection, and experiment logging to support scalable data collection and human–model comparison.",
+                "Independently developed a personalized survey system that uses reinforcement learning and LLM-generated questions to adapt to each participant’s responses while maintaining coverage across eight wellbeing dimensions.",
+                "Trained a multi-label classifier on 3,465 human judgments across 145 unique survey questions. Combined frozen sentence embeddings with a trainable neural classification head and used dimension-specific thresholds to check which wellbeing dimensions each generated question addresses.",
+                "Designed eight Q-learning agents, one per wellbeing dimension. Each agent uses shared response history and homeostatic rewards to choose between exploring a new topic and asking a narrower follow-up on the current topic.",
+                "Built the web application that generates and validates questions, presents them to participants, collects responses, and logs each interaction for subsequent comparison of human and model judgments.",
+            ],
+        },
+        {
+            title: "Research Intern",
+            company: "Vector Institute",
+            supervisor: "Supervisor: Prof. Frank Rudzicz",
+            focus: "Speech Enhancement and Depression Prediction",
+            location: "Toronto, ON, Canada",
+            period: "Jun 2026 – Present",
+            details: [
+                "Compared raw and denoised audio from 275 E-DAIC clinical interviews to study how speech enhancement changes Whisper’s transcription errors and how well the resulting transcripts predict PHQ-8 depression status.",
+                "Independently built a pipeline that links aTENNuate denoising, Whisper transcription, repetition detection, and timestamp alignment with official transcripts. Encoded each participant’s transcript with a frozen Qwen model and trained logistic regression classifiers under the same settings across conditions.",
+                "Designed a 2 × 2 comparison of raw and denoised audio, each scored with and without repetition trimming. Analyzed substitutions, deletions, and insertions across 361,271 reference words and estimated uncertainty using 2,000 paired participant-level bootstrap resamples.",
+                "After repetition trimming, denoising reduced the insertion rate by 5.5 percentage points and increased the deletion rate by 4.0 points. Overall word error rate fell by 1.5 percentage points.",
+                "Test ROC-AUC rose from 0.819 to 0.864, while positive-class F1 changed from 0.647 to 0.645. The bootstrap confidence intervals for both differences included zero.",
             ],
         },
     ];
 
     return React.createElement(
         "section",
-        {
-            id: "research-experience",
-            className: "content-section",
-        },
+        { id: "research-experience", className: "content-section" },
         React.createElement(
             "h2",
             { className: "section-title" },
@@ -333,13 +329,10 @@ function ResearchExperienceSection() {
         React.createElement(
             "div",
             { className: "experience-list" },
-            positions.map((pos, index) =>
+            positions.map((pos) =>
                 React.createElement(
                     "div",
-                    {
-                        key: index,
-                        className: "experience-entry",
-                    },
+                    { key: pos.company, className: "experience-entry" },
                     React.createElement(
                         "div",
                         { className: "exp-header" },
@@ -376,13 +369,10 @@ function ResearchExperienceSection() {
                     React.createElement(
                         "div",
                         { className: "exp-details" },
-                        pos.details.map((detail, detailIndex) =>
+                        pos.details.map((detail) =>
                             React.createElement(
                                 "div",
-                                {
-                                    key: detailIndex,
-                                    className: "exp-detail-item",
-                                },
+                                { key: detail, className: "exp-detail-item" },
                                 React.createElement(
                                     "span",
                                     { className: "exp-bullet" },
